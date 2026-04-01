@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { AppView, Progress } from './types';
 import Sidebar from './components/Sidebar';
 import HomeView from './components/HomeView';
@@ -25,7 +25,15 @@ const App: React.FC = () => {
   };
 
   const addXP = (amount: number) => {
-    setProgress(prev => ({ ...prev, xp: prev.xp + amount }));
+    setProgress(prev => {
+      const newXP = prev.xp + amount;
+      let newLevel = prev.level;
+      if (newXP >= 1000) newLevel = 'B2';
+      else if (newXP >= 500) newLevel = 'B1';
+      else if (newXP >= 200) newLevel = 'A2';
+      else newLevel = 'A1';
+      return { ...prev, xp: newXP, level: newLevel };
+    });
   };
 
   return (
